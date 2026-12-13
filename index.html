@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aman Singh Rajput | Computer Science and Data Science Student @ IIT Patna</title>
+  <meta name="description"
+    content="Portfolio of Aman Singh Rajput — Computer Science and Data Science student at Indian Institute of Technology (IIT) Patna (July 2024 - June 2028), focusing on AI/ML, Data Science, and Full-Stack Web Development." />
+  <meta name="author" content="Aman Singh Rajput" />
+
+  <!-- Open Graph & Twitter Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Aman Singh Rajput | Computer Science and Data Science Student @ IIT Patna" />
+  <meta property="og:description"
+    content="Portfolio of Aman Singh Rajput — Computer Science and Data Science student at Indian Institute of Technology (IIT) Patna (July 2024 - June 2028). Focused on AI/ML, Data Science, and Full-Stack Development." />
+  <meta property="og:image" content="/Aman.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Aman Singh Rajput | Computer Science and Data Science Student @ IIT Patna" />
+  <meta name="twitter:description"
+    content="Portfolio of Aman Singh Rajput — Computer Science and Data Science student at Indian Institute of Technology (IIT) Patna (July 2024 - June 2028)." />
+  <meta name="twitter:image" content="/Aman.png" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Aman Singh Rajput",
+        "image": "/Aman.png",
+        "jobTitle": "Computer Science and Data Science Student @ IIT Patna | AI/ML & Full-Stack Developer",
+        "description": "Computer Science and Data Science student at Indian Institute of Technology (IIT) Patna (July 2024 - June 2028), focusing on AI/ML, Data Science, and Full-Stack Web Development.",
+        "email": "mailto:amansriitp@gmail.com",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Indian Institute of Technology (IIT) Patna"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/iitpaman"
+        ]
+      }
+    </script>
+
+  <!-- Google Fonts: Inter (body) & Poppins (headings) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Prevent theme flash on initial load; defaults to dark theme -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('portfolio-theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (_) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+
+<body
+  class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-violet-500/30 selection:text-violet-200 transition-colors duration-300">
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

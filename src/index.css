@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Refined WCAG-AA color system tokens */
+:root {
+  --accent-blue: #3b82f6;
+  --accent-indigo: #6366f1;
+  --accent-violet: #8b5cf6;
+  --accent-cyan: #06b6d4;
+  --surface-bg: #f8fafc;
+  --surface-card: rgba(255, 255, 255, 0.85);
+  --surface-border: rgba(203, 213, 225, 0.85);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --grid-dot: rgba(99, 102, 241, 0.14);
+}
+
+.dark {
+  --surface-bg: #020617;
+  --surface-card: rgba(15, 23, 42, 0.72);
+  --surface-border: rgba(30, 41, 59, 0.85);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --grid-dot: rgba(139, 92, 246, 0.15);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Offset anchor scroll positions for sticky navbar height */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.7;
+    background-color: var(--surface-bg);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  p {
+    line-height: 1.7;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  }
+
+  /* Accessible focus ring across all interactive elements */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* Primary blue-to-violet gradient text with subtle cyan stop */
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent;
+  }
+
+  /* Primary blue-to-violet gradient surface */
+  .gradient-bg {
+    @apply bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600;
+  }
+
+  /* Subtle glassmorphism card styling for light & dark themes */
+  .glass-card {
+    background-color: var(--surface-card);
+    border: 1px solid var(--surface-border);
+    @apply backdrop-blur-md shadow-sm dark:shadow-none;
+  }
+
+  /* Skeleton shimmer while images load */
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(148, 163, 184, 0.12) 25%,
+      rgba(99, 102, 241, 0.22) 50%,
+      rgba(148, 163, 184, 0.12) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s ease-in-out infinite;
+  }
+}
+
+/* Subtle dot-grid background texture */
+.bg-grid-pattern {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Ultra-lightweight SVG noise overlay (zero canvas/JS cost) */
+.bg-noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+}
+
+/* Marquee pause on hover */
+.marquee-track:hover .marquee-content {
+  animation-play-state: paused;
+}
+
+/* Gradient border sheen helper on card hover */
+.gradient-border-hover {
+  position: relative;
+}
+
+.gradient-border-hover::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(125deg, rgba(59, 130, 246, 0.7), rgba(139, 92, 246, 0.7), rgba(6, 182, 212, 0.6));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.gradient-border-hover:hover::before,
+.gradient-border-hover:focus-within::before {
+  opacity: 1;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float,
+  .animate-blob,
+  .animate-spin-slow,
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .skeleton-shimmer {
+    animation: none !important;
+  }
+}
