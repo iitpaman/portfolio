@@ -12,9 +12,8 @@ export const PERSONAL_INFO = {
   email: 'amansriitp@gmail.com',
   linkedin: 'https://www.linkedin.com/in/iitpaman',
   linkedinHandle: 'linkedin.com/in/iitpaman',
-  // Replace with your actual GitHub profile URL
-  github: 'https://github.com/your-github-username',
-  githubHandle: 'github.com/your-github-username',
+  github: 'https://github.com/iitpaman',
+  githubHandle: 'github.com/iitpaman',
   // Place your PDF inside the /public folder and update this filename if needed
   resumeUrl: '/Aman_Kumar_Singh_Resume.pdf',
   typingRoles: [

@@ -52,7 +52,7 @@ my portfollio/
 
 ## Quick Customization
 
-1. **GitHub Link & Personal Info**: Open `src/data/portfolioData.js` and replace `https://github.com/your-github-username` with your real GitHub URL.
+1. **Personal Info**: Update your bio, links, or skills inside `src/data/portfolioData.js`.
 2. **Projects**: Update `PROJECT_CATEGORIES` and `PROJECTS` in `src/data/portfolioData.js` to add or edit showcased projects.
 3. **Resume PDF**: Replace `public/Aman_Kumar_Singh_Resume.pdf` with your latest resume PDF (keeping the same filename, or updating `resumeUrl` in `src/data/portfolioData.js`).
 4. **Contact Form (Optional Backend)**: Currently the form prepares a `mailto:` email draft so it works with zero backend. To submit forms directly without opening an email app, create a free form on [Formspree](https://formspree.io) and `fetch()` POST to your endpoint in `src/components/Contact.jsx`.
