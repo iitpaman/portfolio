@@ -93,7 +93,7 @@ export default function Skills() {
         {/* Filtered skill category cards */}
         <motion.div
           layout
-          className={`grid gap-6 ${
+          className={`grid gap-6 items-start ${
             visibleGroups.length === 1
               ? 'max-w-xl mx-auto grid-cols-1'
               : 'md:grid-cols-3'
@@ -114,7 +114,7 @@ export default function Skills() {
                   animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
                   exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.45, ease: 'easeOut' }}
-                  className="glass-card gradient-border-hover rounded-2xl p-6 h-full flex flex-col"
+                  className="glass-card gradient-border-hover rounded-2xl p-6 flex flex-col"
                 >
                   {/* Category Header */}
                   <div className="flex items-center gap-3 mb-2">
@@ -130,7 +130,7 @@ export default function Skills() {
                   </p>
 
                   {/* Skill Progress Chips */}
-                  <div className="space-y-3 mt-auto">
+                  <div className="space-y-3">
                     {group.skills.map((skill, sIdx) => (
                       <motion.div
                         key={skill.name}
